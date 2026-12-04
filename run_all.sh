@@ -72,4 +72,10 @@ SEEDS=$SEEDS_CI python v3_ci.py
 python v3_agg.py
 python v3_tables.py
 python v3_figs.py
+
+# 4. extension: two further encoders, faults before rectification, fault prevalence, amplitude mechanism
+TASK=A SEEDS=$SEEDS_A python v4_ext.py
+TASK=B SEEDS=$SEEDS_B python v4_ext.py
+python v4_agg.py
+python v4_figs.py
 echo "Done. Tables in $EMG_RES/tables, figures in $EMG_RES/figures."
