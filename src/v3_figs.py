@@ -26,7 +26,7 @@ ax[0].axhline(1/3, color="k", ls=":", lw=0.7); ax[0].set_ylabel("accuracy"); ax[
 ax[0].legend(loc="lower left", frameon=False)
 ax[1].errorbar(x, [L[c]["conf"][0] for c in conds], [L[c]["conf"][1] for c in conds], marker="o", ms=3.5, color=CC, capsize=2, label="mean confidence")
 ax[1].errorbar(x, [L[c]["bal"][0] for c in conds], [L[c]["bal"][1] for c in conds], marker="s", ms=3.5, color=CD, capsize=2, label="balanced accuracy")
-ax[1].set_ylabel("value"); ax[1].set_title("(b) confidence rises as accuracy falls"); ax[1].legend(loc="lower left", frameon=False)
+ax[1].set_ylabel("value"); ax[1].set_title("(b) confidence stays high while accuracy falls"); ax[1].legend(loc="lower left", frameon=False)
 ax[2].bar(x, [L[c]["refusal"][0] * 100 for c in conds], 0.6, yerr=[L[c]["refusal"][1] * 100 for c in conds], color="#8fa9c9", edgecolor="#333", lw=0.4, capsize=2)
 ax[2].set_ylabel("refusal rate (%)"); ax[2].set_title("(c) refusal across evaluation conditions")
 for a in ax: a.set_xticks(x); a.set_xticklabels(lbl, fontsize=5.8); a.grid(alpha=0.25, axis="y")

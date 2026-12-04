@@ -1,10 +1,10 @@
-# Confidence and Density Rejection Under Distribution Shift in Surface Electromyography
+# Input Validation and Rejection Under Preprocessing Mismatch in Myoelectric Control
 
-Simulation and analysis code for the manuscript of the same title by Ayman Elnashar (under review). It reproduces every computed table and figure in the paper from two public eight-channel armband datasets.
+Simulation and analysis code for the manuscript of the same title by Ayman Elnashar, Khalid Elgazzar and Sherif Moussa (under review). It reproduces every computed table and figure in the paper from two public eight-channel armband datasets.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ayelnashar/sEMG/blob/main/notebooks/Reproduction_V12.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ayelnashar/sEMG/blob/main/notebooks/Reproduction_V13.ipynb)
 
-Current version: **V12**. See [Version history](#version-history); results from V11 and V12 must not be mixed.
+Current version: **V13**. See [Version history](#version-history); results from V11 and V12 must not be mixed.
 
 ## What the study does
 
@@ -16,7 +16,11 @@ A self-supervised transformer encoder (371 584 parameters) is pretrained by mask
 - five simulated sensor faults and held-out gestures excluded from pretraining;
 - 200 ms decision windows;
 - a mixed-fault experiment that combines the range check, density gate and confidence threshold;
-- the encoder depth at which the density score is computed.
+- the encoder depth at which the density score is computed;
+- a supervised 1-D convolutional network and the frozen pretrained TinyMyo encoder in place of the transformer;
+- noise and motion artifact injected into signed Dataset B samples before rectification;
+- mixed faults at 5, 10, 20 and 50 percent prevalence, with density thresholds set on held-out calibration participants, and the false-alarm rate on clean windows;
+- the window amplitude of signed and attenuated input and the fraction of active gestures classified as rest.
 
 ## Data
 
@@ -53,18 +57,23 @@ Results go to `results/run/`, with tables as CSV in `results/run/tables/` and fi
 | `src/core.py` | encoder, pretraining, density gate, sensor faults, metrics | Sections III-B to III-G |
 | `src/lib2.py` | conditioning mismatches, range check, time-domain features with LDA | Sections III-C, III-F |
 | `src/lib3.py` | calibrated linear probe and abstention statistics | Sections III-E, III-F |
-| `src/v3_a.py` | Dataset A, ten seeds: ladder, faults, mismatch family, error ranking, mixed faults, normalization factorial, timing | Tables III, IV, VI, VIII, X, XI; Figs. 2 to 8 |
-| `src/v3_b.py` | within Dataset B, ten participant splits | Tables V, VI; Fig. 3 |
-| `src/v3_splits.py` | ten participant splits of Dataset A, encoder depth | Table IX; Figs. 3, 9, 10 |
+| `src/v3_a.py` | Dataset A, ten seeds: ladder, faults, mismatch family, error ranking, mixed faults, normalization factorial, timing | Tables III, IV; Figs. 2, 4; Section IV-I |
+| `src/v3_b.py` | within Dataset B, ten participant splits | Tables IV, V, VI; Fig. 3 |
+| `src/v3_splits.py` | ten participant splits of Dataset A, encoder depth | Fig. 3; Section IV-I |
 | `src/v3_nov.py` | held-out gestures excluded from pretraining | Table IV |
-| `src/v3_200.py` | 200 ms windows with an eight-token encoder | Fig. 8 |
-| `src/v3_lda.py` | classical time-domain features with LDA | Table VII |
-| `src/v3_within.py` | within-participant control | Section IV-L |
+| `src/v3_200.py` | 200 ms windows with an eight-token encoder | Section IV-I |
+| `src/v3_lda.py` | classical time-domain features with LDA | Table VI |
+| `src/v3_within.py` | within-participant control | Section IV-I |
 | `src/v3_ci.py` | participant-clustered bootstrap intervals | Sections IV-A, IV-B |
-| `src/v3_agg.py` | aggregation and statistical tests; refuses incomplete run sets | Table XII |
+| `src/v3_agg.py` | aggregation and statistical tests; refuses incomplete run sets | Section IV-I |
 | `src/v3_tables.py`, `src/v3_figs.py` | CSV tables and figures | all |
+| `src/v4_ext.py` | CNN and TinyMyo encoders, faults before rectification, fault prevalence, held-out thresholds, amplitude | Sections III-C, III-E, IV-E to IV-H; Tables VI, VII |
+| `src/v4_agg.py` | aggregation of the extension into `ext_numbers.json` | Tables III, VI, VII |
+| `src/v4_figs.py` | Figs. 2, 5 and 6 of the revised manuscript | Figs. 2, 5, 6 |
 
-The notebook writes the same scripts; its code cells are identical to `src/`.
+The notebook writes the same scripts; its code cells are identical to `src/`. The table and figure numbers of `v3_tables.py` and `v3_figs.py` follow the earlier, longer manuscript; `v4_figs.py` overwrites Figs. 2, 5 and 6 with the revised versions, and the remaining CSV tables and figures hold the numbers quoted in the revised text.
+
+TinyMyo weights are downloaded from the Hugging Face Hub (`braindecode/tinymyo-pretrained`, CC BY-ND 4.0) through `braindecode` and are used frozen; they are not redistributed here.
 
 ## Reference results
 
@@ -72,11 +81,12 @@ The notebook writes the same scripts; its code cells are identical to `src/`.
 
 ## Version history
 
-- **V12** (current). The Dataset B parser keeps the final full window of each recording, giving 1091 windows instead of 1082; all results were regenerated. AURC handles tied scores neutrally. Both bootstrap routines use 2000 resamples, with an add-one correction for bootstrap tail probabilities. Mixed-convention training runs ceil(25/2) = 13 epochs on doubled data, and optimizer-update counts are recorded because they are not exactly matched. Dataset commits are pinned and checked.
+- **V13** (current). Adds the extension experiments (`v4_*.py`): two further encoders, faults before rectification, mixed faults at several prevalences with held-out density thresholds, and the amplitude analysis. Reference results of the extension are in `results/reference/ext/`. The V12 experiments and results are unchanged.
+- **V12**. The Dataset B parser keeps the final full window of each recording, giving 1091 windows instead of 1082; all results were regenerated. AURC handles tied scores neutrally. Both bootstrap routines use 2000 resamples, with an add-one correction for bootstrap tail probabilities. Mixed-convention training runs ceil(25/2) = 13 epochs on doubled data, and optimizer-update counts are recorded because they are not exactly matched. Dataset commits are pinned and checked.
 - **V11**. First public release. Superseded; its Dataset B parser dropped the last full window of each recording.
 
 ## Citation
 
 If you use this code, please cite the manuscript:
 
-> A. Elnashar, "Confidence and Density Rejection Under Distribution Shift in Surface Electromyography," manuscript under review, 2026.
+> A. Elnashar, K. Elgazzar, and S. Moussa, "Input Validation and Rejection Under Preprocessing Mismatch in Myoelectric Control," manuscript under review, 2026.
