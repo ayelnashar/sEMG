@@ -7,7 +7,7 @@ D = os.path.join(RES, "v4")
 ENCS = os.environ.get("ENCS", "transformer,cnn,tinymyo").split(",")
 NA = len(os.environ.get("SEEDS_A", "42,43,44,45,46,47,48,49,50,51").split(","))
 NB = len(os.environ.get("SEEDS_B", "0,1,2,3,4,5,6,7,8,9").split(","))
-ms = lambda v: [float(np.mean(v)), float(np.std(v))]
+ms = lambda v: [float(np.nanmean(v)), float(np.nanstd(v))] + ([int(np.sum(~np.isnan(v)))] if np.isnan(v).any() else [])
 
 def load(prefix, kind, n):
     fs = sorted(glob.glob(f"{D}/{prefix}_{kind}_*.pkl"))
@@ -30,10 +30,13 @@ for kind in ENCS:
     A["params"], A["dim"] = rs[0]["params"], rs[0]["dim"]
     for nm in ["source_test", "target"]:
         A[nm] = {m: agg(rs, [nm, m]) for m in ["bal", "acc", "conf", "refusal", "refusal_cal"]}
+        if all("gap_cal" in r[nm] for r in rs): A[nm]["gap_cal"] = agg(rs, [nm, "gap_cal"])
     A["target"]["aurc"] = {k: agg(rs, ["target", "aurc", k]) for k in rs[0]["target"]["aurc"]}
     A["ladder3"] = {}
     for c in rs[0]["ladder3"]:
         d = {m: agg(rs, ["ladder3", c, m]) for m in ["bal", "acc", "conf", "refusal", "refusal_cal", "rest_frac"]}
+        for m in ["gap_cal", "bal_accepted", "bal_refused"]:
+            if all(m in r["ladder3"][c] for r in rs): d[m] = agg(rs, ["ladder3", c, m])
         if "auroc" in rs[0]["ladder3"][c]:
             d["auroc"] = {k: agg(rs, ["ladder3", c, "auroc", k]) for k in rs[0]["ladder3"][c]["auroc"]}
             d["msp_below_half"] = int(sum(r["ladder3"][c]["auroc"]["confidence"] < 0.5 for r in rs))
