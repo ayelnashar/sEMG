@@ -47,7 +47,7 @@ QUICK=1 ./run_all.sh      # smoke test, numbers will not match the paper
 
 Results go to `results/run/`, with tables as CSV in `results/run/tables/` and figures in `results/run/figures/`. Every experiment writes one file per seed or split and skips files that already exist, so an interrupted run can be restarted. Use a new `EMG_RES` directory after changing code or settings. `run_all.sh` reparses the data if it finds files written by the V11 parser.
 
-**Runtime.** About three hours run sequentially on two CPU threads; considerably less on a GPU.
+**Runtime.** About three hours run sequentially on two CPU threads for the V12 experiments and about one more hour for the extension, most of it TinyMyo feature extraction; considerably less on a GPU.
 
 ## Code
 
