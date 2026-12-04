@@ -2,6 +2,7 @@
 import pickle, json, os, numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 RES = os.environ.get("EMG_RES", os.path.join(os.path.dirname(os.path.abspath(__file__)), "results"))
 MAIN = os.environ.get("MAIN_RES", RES)
 N = pickle.load(open(os.path.join(MAIN, "N.pkl"), "rb"))
@@ -39,13 +40,13 @@ fig.tight_layout(h_pad=0.8); fig.savefig(f"{OUT}/fig2.png"); plt.close(fig)
 # ---- Fig. 5: amplitude mechanism ---------------------------------------------------
 AMP = E["A"]["transformer"]["amp"]
 rows = [("A source test, rest", AMP["source_test"]["rest"]), ("A source test, active", AMP["source_test"]["active"]),
-        ("A, active, gain x0.1", AMP["gain x0.1"]["active"]),
+        ("A, active, gain ×0.1", AMP["gain x0.1"]["active"]),
         ("B rectified, rest", AMP["cross-dataset"]["rest"]), ("B rectified, active", AMP["cross-dataset"]["active"]),
         ("B signed, rest", AMP["mismatch"]["rest"]), ("B signed, active", AMP["mismatch"]["active"])]
 fig, ax = plt.subplots(2, 1, figsize=(W, 3.9), gridspec_kw=dict(height_ratios=[1.15, 1]))
 y = np.arange(len(rows))[::-1]
 for yi, (nm, (m, q1, q3, n)) in zip(y, rows):
-    col = CD if ("signed" in nm or "x0.1" in nm) else (CN if "rest" in nm else CB)
+    col = CD if ("signed" in nm or "×0.1" in nm) else (CN if "rest" in nm else CB)
     ax[0].plot([q1, q3], [yi, yi], color=col, lw=2.2, solid_capstyle="butt")
     ax[0].plot(m, yi, "o", color=col, ms=3.5, mec="white", mew=0.5)
 ax[0].set_yticks(y); ax[0].set_yticklabels([r[0] for r in rows], fontsize=6)
@@ -57,10 +58,10 @@ for key, lab, col in ENC:
     G = E["A"][key]["gain"]
     ax[1].errorbar(g, [100 * G[str(v)]["rest_frac_active"][0] for v in g], [100 * G[str(v)]["rest_frac_active"][1] for v in g],
                    marker="o", ms=3, color=col, capsize=2, label=lab)
-ax[1].set_xscale("log"); ax[1].set_xticks(g); ax[1].set_xticklabels([f"{v:g}" for v in g])
+ax[1].set_xscale("log"); ax[1].xaxis.set_minor_locator(matplotlib.ticker.NullLocator()); ax[1].set_xticks(g); ax[1].set_xticklabels([f"{v:g}" for v in g])
 ax[1].set_xlabel("gain applied to Dataset A source-test windows"); ax[1].set_ylabel("active windows\npredicted rest (%)")
 ax[1].set_title("(b) attenuation turns active gestures into rest for every encoder"); ax[1].grid(alpha=0.25)
-ax[1].legend(frameon=False, loc="upper right")
+h, _ = ax[1].get_legend_handles_labels(); ax[1].legend(h, ["transformer", "CNN", "TinyMyo"], frameon=False, loc="upper right")
 fig.tight_layout(h_pad=1.0); fig.savefig(f"{OUT}/fig5.png"); plt.close(fig)
 
 # ---- Fig. 6: layered checks at several prevalences ------------------------------------
@@ -72,7 +73,8 @@ px = [100 * float(p) for p in prev]
 for k, lab, col, mk, ls in pols:
     ax[0].errorbar(px, [100 * C[p]["cal"][k]["harmful"][0] for p in prev], [100 * C[p]["cal"][k]["harmful"][1] for p in prev],
                    marker=mk, ms=3, ls=ls, color=col, capsize=2, label=lab)
-ax[0].set_xscale("log"); ax[0].set_xticks(px); ax[0].set_xticklabels([f"{v:g}" for v in px])
+ax[0].set_xscale("log"); ax[0].xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+ax[0].set_xticks(px); ax[0].set_xticklabels([f"{v:g}" for v in px])
 ax[0].set_xlabel("faulty windows (%)"); ax[0].set_ylabel("faulty, accepted and\nmisclassified (%)")
 ax[0].set_title("(a) harmful acceptance versus fault prevalence"); ax[0].grid(alpha=0.25); ax[0].legend(frameon=False, ncol=2)
 P0 = C["0.1"]["cal"]; ks = [p[0] for p in pols]; labs = ["no\ngate", "max\nsoftmax", "density", "range\ncheck", "all\nthree"]
