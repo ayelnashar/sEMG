@@ -33,6 +33,8 @@ Both datasets are downloaded from their public repositories by the notebook or `
 
 `src/prepare_data.py` parses them into 1000-sample, eight-channel windows: 3000 windows for Dataset A and 1091 for Dataset B (900 rest, 65 fist, 126 wrist deviation). Unreadable Dataset B files are excluded with a warning and listed in `parse_issues.json`.
 
+Parsing details referred to in the manuscript: Dataset A labels are taken from the stored label, which is constant within each trial and differs from the filename in five files; a trial can still contain rest, a transition and sustained movement. Dataset B signed bytes (−128 to 127) are cast to floating point before rectification to avoid overflow at −128. Dataset B windows are non-overlapping 1000-sample windows with a constant label, including windows that end at the final sample, with at most two windows per mapped label per file; five malformed files are excluded.
+
 ## Running it
 
 **Google Colab.** Open the notebook with the badge above and choose Runtime > Run all. CPU is the reference configuration. With `SAVE_TO_DRIVE = True` results are kept on Google Drive and a disconnected run resumes where it stopped. Set `QUICK = True` for a short smoke test.
