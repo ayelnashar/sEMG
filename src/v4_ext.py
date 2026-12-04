@@ -15,6 +15,12 @@ import core
 from lib2 import make_conditions, contract_score
 from lib3 import *
 import torch.nn as nn
+
+def gap(p, y, ref):
+    """Accepted-minus-refused balanced accuracy in percentage points at a given refusal mask."""
+    pr = p.argmax(1)
+    if ref.sum() <= 5 or (~ref).sum() <= 5: return float("nan")
+    return 100 * float(balanced_accuracy_score(y[~ref], pr[~ref]) - balanced_accuracy_score(y[ref], pr[ref]))
 import torch.nn.functional as Fn
 
 TASK = os.environ.get("TASK", "A")
@@ -124,6 +130,7 @@ def run_A(kind, seed):
     p_tg, sc_tg = pstats(base, gate, Z[TG])
     for nm, p, v in [("source_test", p_te, TE), ("target", p_tg, TG)]:
         R[nm] = summary(p, y1[v], K6, gate, Z[v]); R[nm]["refusal_cal"] = float((gate.score(Z[v]) > thr_cal).mean())
+        R[nm]["gap_cal"] = gap(p, y1[v], gate.score(Z[v]) > thr_cal)
     corr = (p_tg.argmax(1) == y1[TG]).astype(float)
     R["target"]["aurc"] = {k: aurc(sc_tg[k], corr) for k in STATS}
 
@@ -156,6 +163,7 @@ def run_A(kind, seed):
         else: Xin = Xn1[sub3(nm if nm == "source_test" else "target")]
         p3, s3 = pstats(b3, g3, Zq); s3["range check"] = contract_score(Xin, MU, SD, LO, HI)
         r = summary(p3, yq, KC, g3, Zq); r["refusal_cal"] = float((g3.score(Zq) > thr3_cal).mean())
+        r["gap_cal"] = gap(p3, yq, g3.score(Zq) > thr3_cal)
         r["rest_frac"] = float((p3.argmax(1) == 0).mean())
         if ref is None: ref = s3
         else: r["auroc"] = {k: auroc(ref[k], s3[k]) for k in ["density", "confidence", "energy", "range check"]}
