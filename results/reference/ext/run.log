@@ -1,0 +1,63 @@
+[A transformer 42] 10s src 0.830 tgt 0.726 | mismatch bal 0.333 conf 0.998 msp 0.086 dens 0.680 | x0.1 bal 0.167 msp 0.150 dens 0.385 | p=0.1 harm 0.045->0.008 clean acc 0.880
+[A transformer 43] 8s src 0.821 tgt 0.701 | mismatch bal 0.333 conf 0.991 msp 0.128 dens 0.666 | x0.1 bal 0.167 msp 0.196 dens 0.378 | p=0.1 harm 0.043->0.009 clean acc 0.886
+[A transformer 44] 7s src 0.832 tgt 0.708 | mismatch bal 0.333 conf 0.999 msp 0.084 dens 0.669 | x0.1 bal 0.167 msp 0.169 dens 0.380 | p=0.1 harm 0.044->0.009 clean acc 0.849
+[A transformer 45] 8s src 0.839 tgt 0.713 | mismatch bal 0.384 conf 0.974 msp 0.329 dens 0.687 | x0.1 bal 0.167 msp 0.174 dens 0.380 | p=0.1 harm 0.045->0.009 clean acc 0.896
+[A transformer 46] 7s src 0.840 tgt 0.709 | mismatch bal 0.336 conf 0.995 msp 0.115 dens 0.669 | x0.1 bal 0.167 msp 0.185 dens 0.387 | p=0.1 harm 0.045->0.009 clean acc 0.873
+[A transformer 47] 8s src 0.815 tgt 0.726 | mismatch bal 0.333 conf 0.995 msp 0.132 dens 0.642 | x0.1 bal 0.167 msp 0.155 dens 0.372 | p=0.1 harm 0.044->0.008 clean acc 0.867
+[A transformer 48] 7s src 0.844 tgt 0.706 | mismatch bal 0.333 conf 0.996 msp 0.143 dens 0.669 | x0.1 bal 0.167 msp 0.155 dens 0.376 | p=0.1 harm 0.047->0.007 clean acc 0.844
+[A transformer 49] 7s src 0.832 tgt 0.714 | mismatch bal 0.349 conf 0.951 msp 0.350 dens 0.684 | x0.1 bal 0.167 msp 0.208 dens 0.376 | p=0.1 harm 0.045->0.008 clean acc 0.827
+[A transformer 50] 6s src 0.844 tgt 0.709 | mismatch bal 0.344 conf 0.995 msp 0.267 dens 0.685 | x0.1 bal 0.167 msp 0.188 dens 0.380 | p=0.1 harm 0.045->0.008 clean acc 0.856
+[A transformer 51] 6s src 0.845 tgt 0.714 | mismatch bal 0.341 conf 0.989 msp 0.159 dens 0.663 | x0.1 bal 0.167 msp 0.159 dens 0.369 | p=0.1 harm 0.046->0.008 clean acc 0.870
+[A cnn 42] 29s src 0.876 tgt 0.699 | mismatch bal 0.449 conf 0.862 msp 0.726 dens 0.839 | x0.1 bal 0.188 msp 0.623 dens 0.549 | p=0.1 harm 0.047->0.014 clean acc 0.945
+[A cnn 43] 31s src 0.885 tgt 0.697 | mismatch bal 0.448 conf 0.860 msp 0.554 dens 0.889 | x0.1 bal 0.183 msp 0.538 dens 0.593 | p=0.1 harm 0.045->0.007 clean acc 0.902
+[A cnn 44] 29s src 0.863 tgt 0.704 | mismatch bal 0.580 conf 0.908 msp 0.456 dens 0.882 | x0.1 bal 0.188 msp 0.505 dens 0.571 | p=0.1 harm 0.045->0.009 clean acc 0.913
+[A cnn 45] 31s src 0.898 tgt 0.715 | mismatch bal 0.333 conf 0.934 msp 0.397 dens 0.945 | x0.1 bal 0.171 msp 0.486 dens 0.616 | p=0.1 harm 0.044->0.010 clean acc 0.934
+[A cnn 46] 31s src 0.891 tgt 0.703 | mismatch bal 0.433 conf 0.916 msp 0.386 dens 0.939 | x0.1 bal 0.175 msp 0.493 dens 0.673 | p=0.1 harm 0.045->0.009 clean acc 0.902
+[A cnn 47] 29s src 0.883 tgt 0.701 | mismatch bal 0.510 conf 0.915 msp 0.427 dens 0.914 | x0.1 bal 0.179 msp 0.490 dens 0.651 | p=0.1 harm 0.045->0.009 clean acc 0.902
+[A cnn 48] 30s src 0.869 tgt 0.701 | mismatch bal 0.483 conf 0.904 msp 0.555 dens 0.892 | x0.1 bal 0.188 msp 0.617 dens 0.658 | p=0.1 harm 0.049->0.008 clean acc 0.919
+[A cnn 49] 31s src 0.887 tgt 0.712 | mismatch bal 0.499 conf 0.887 msp 0.634 dens 0.916 | x0.1 bal 0.183 msp 0.637 dens 0.682 | p=0.1 harm 0.046->0.011 clean acc 0.938
+[A cnn 50] 33s src 0.874 tgt 0.722 | mismatch bal 0.506 conf 0.852 msp 0.573 dens 0.869 | x0.1 bal 0.179 msp 0.647 dens 0.570 | p=0.1 harm 0.046->0.011 clean acc 0.863
+[A cnn 51] 31s src 0.889 tgt 0.689 | mismatch bal 0.555 conf 0.949 msp 0.423 dens 0.978 | x0.1 bal 0.183 msp 0.469 dens 0.797 | p=0.1 harm 0.048->0.007 clean acc 0.854
+[A tinymyo 42] 319s src 0.843 tgt 0.684 | mismatch bal 0.539 conf 0.976 msp 0.392 dens 0.989 | x0.1 bal 0.167 msp 0.216 dens 0.713 | p=0.1 harm 0.045->0.004 clean acc 0.893
+[A tinymyo 43] 104s src 0.822 tgt 0.679 | mismatch bal 0.534 conf 0.975 msp 0.395 dens 0.989 | x0.1 bal 0.167 msp 0.211 dens 0.713 | p=0.1 harm 0.045->0.005 clean acc 0.892
+[A tinymyo 44] 108s src 0.843 tgt 0.686 | mismatch bal 0.523 conf 0.979 msp 0.379 dens 0.989 | x0.1 bal 0.167 msp 0.211 dens 0.713 | p=0.1 harm 0.044->0.005 clean acc 0.905
+[A tinymyo 45] 116s src 0.839 tgt 0.687 | mismatch bal 0.533 conf 0.981 msp 0.394 dens 0.989 | x0.1 bal 0.167 msp 0.211 dens 0.713 | p=0.1 harm 0.045->0.004 clean acc 0.897
+[A tinymyo 46] 110s src 0.822 tgt 0.689 | mismatch bal 0.533 conf 0.980 msp 0.401 dens 0.989 | x0.1 bal 0.167 msp 0.211 dens 0.713 | p=0.1 harm 0.046->0.004 clean acc 0.885
+[A tinymyo 47] 108s src 0.834 tgt 0.695 | mismatch bal 0.541 conf 0.978 msp 0.395 dens 0.989 | x0.1 bal 0.167 msp 0.208 dens 0.713 | p=0.1 harm 0.046->0.006 clean acc 0.883
+[A tinymyo 48] 108s src 0.839 tgt 0.687 | mismatch bal 0.534 conf 0.975 msp 0.392 dens 0.989 | x0.1 bal 0.167 msp 0.213 dens 0.713 | p=0.1 harm 0.047->0.005 clean acc 0.898
+[A tinymyo 49] 107s src 0.834 tgt 0.681 | mismatch bal 0.531 conf 0.976 msp 0.404 dens 0.989 | x0.1 bal 0.167 msp 0.210 dens 0.713 | p=0.1 harm 0.047->0.004 clean acc 0.870
+[A tinymyo 50] 105s src 0.834 tgt 0.694 | mismatch bal 0.520 conf 0.981 msp 0.384 dens 0.989 | x0.1 bal 0.167 msp 0.211 dens 0.713 | p=0.1 harm 0.046->0.004 clean acc 0.877
+[A tinymyo 51] 104s src 0.834 tgt 0.681 | mismatch bal 0.524 conf 0.974 msp 0.392 dens 0.989 | x0.1 bal 0.167 msp 0.212 dens 0.713 | p=0.1 harm 0.050->0.003 clean acc 0.880
+A DONE
+[B transformer 0] 39s matched 0.765 | signed bal 0.333 conf 0.837 msp 0.046 dens 0.592 | noise pre-rect range 0.574 dens 0.546
+[B transformer 1] 44s matched 0.605 | signed bal 0.333 conf 0.999 msp 0.018 dens 0.622 | noise pre-rect range 0.565 dens 0.548
+[B transformer 2] 40s matched 0.667 | signed bal 0.333 conf 0.993 msp 0.023 dens 0.690 | noise pre-rect range 0.586 dens 0.523
+[B transformer 3] 41s matched 0.773 | signed bal 0.346 conf 0.959 msp 0.057 dens 0.671 | noise pre-rect range 0.600 dens 0.556
+[B transformer 4] 46s matched 0.720 | signed bal 0.333 conf 1.000 msp 0.004 dens 0.628 | noise pre-rect range 0.582 dens 0.555
+[B transformer 5] 43s matched 0.775 | signed bal 0.373 conf 0.970 msp 0.047 dens 0.515 | noise pre-rect range 0.586 dens 0.551
+[B transformer 6] 43s matched 0.570 | signed bal 0.333 conf 0.996 msp 0.000 dens 0.624 | noise pre-rect range 0.592 dens 0.543
+[B transformer 7] 46s matched 0.710 | signed bal 0.333 conf 0.990 msp 0.039 dens 0.609 | noise pre-rect range 0.611 dens 0.555
+[B transformer 8] 35s matched 0.664 | signed bal 0.343 conf 0.990 msp 0.067 dens 0.635 | noise pre-rect range 0.620 dens 0.535
+[B transformer 9] 42s matched 0.532 | signed bal 0.333 conf 0.999 msp 0.009 dens 0.524 | noise pre-rect range 0.588 dens 0.545
+[B cnn 0] 16s matched 0.807 | signed bal 0.348 conf 0.940 msp 0.085 dens 0.956 | noise pre-rect range 0.574 dens 0.630
+[B cnn 1] 16s matched 0.744 | signed bal 0.333 conf 0.996 msp 0.049 dens 0.884 | noise pre-rect range 0.565 dens 0.530
+[B cnn 2] 13s matched 0.652 | signed bal 0.333 conf 0.995 msp 0.128 dens 0.913 | noise pre-rect range 0.586 dens 0.562
+[B cnn 3] 12s matched 0.862 | signed bal 0.346 conf 0.767 msp 0.629 dens 0.749 | noise pre-rect range 0.600 dens 0.543
+[B cnn 4] 16s matched 0.800 | signed bal 0.410 conf 0.995 msp 0.104 dens 0.955 | noise pre-rect range 0.582 dens 0.593
+[B cnn 5] 14s matched 0.802 | signed bal 0.354 conf 0.958 msp 0.106 dens 0.872 | noise pre-rect range 0.586 dens 0.587
+[B cnn 6] 14s matched 0.715 | signed bal 0.390 conf 0.983 msp 0.071 dens 0.980 | noise pre-rect range 0.592 dens 0.578
+[B cnn 7] 16s matched 0.722 | signed bal 0.386 conf 0.787 msp 0.361 dens 0.889 | noise pre-rect range 0.611 dens 0.616
+[B cnn 8] 12s matched 0.713 | signed bal 0.414 conf 0.921 msp 0.539 dens 0.919 | noise pre-rect range 0.620 dens 0.598
+[B cnn 9] 14s matched 0.580 | signed bal 0.402 conf 0.988 msp 0.104 dens 0.989 | noise pre-rect range 0.588 dens 0.584
+[B tinymyo 0] 157s matched 0.712 | signed bal 0.566 conf 0.492 msp 0.227 dens 0.992 | noise pre-rect range 0.574 dens 0.569
+[B tinymyo 1] 142s matched 0.508 | signed bal 0.485 conf 0.989 msp 0.137 dens 0.986 | noise pre-rect range 0.565 dens 0.572
+[B tinymyo 2] 159s matched 0.708 | signed bal 0.550 conf 0.983 msp 0.150 dens 0.981 | noise pre-rect range 0.586 dens 0.566
+[B tinymyo 3] 165s matched 0.753 | signed bal 0.560 conf 0.947 msp 0.148 dens 0.996 | noise pre-rect range 0.600 dens 0.589
+[B tinymyo 4] 136s matched 0.731 | signed bal 0.528 conf 0.988 msp 0.086 dens 0.965 | noise pre-rect range 0.582 dens 0.598
+[B tinymyo 5] 159s matched 0.718 | signed bal 0.637 conf 0.962 msp 0.072 dens 0.999 | noise pre-rect range 0.586 dens 0.567
+[B tinymyo 6] 163s matched 0.666 | signed bal 0.701 conf 0.897 msp 0.288 dens 0.963 | noise pre-rect range 0.592 dens 0.560
+[B tinymyo 7] 147s matched 0.692 | signed bal 0.458 conf 0.994 msp 0.087 dens 0.961 | noise pre-rect range 0.611 dens 0.582
+[B tinymyo 8] 196s matched 0.650 | signed bal 0.581 conf 0.979 msp 0.166 dens 0.990 | noise pre-rect range 0.620 dens 0.564
+[B tinymyo 9] 166s matched 0.587 | signed bal 0.531 conf 0.952 msp 0.498 dens 0.978 | noise pre-rect range 0.588 dens 0.558
+B DONE
+EXIT 0
