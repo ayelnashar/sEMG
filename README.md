@@ -19,8 +19,8 @@ A self-supervised transformer encoder (371 584 parameters) is pretrained by mask
 - the encoder depth at which the density score is computed;
 - a supervised 1-D convolutional network and the frozen pretrained TinyMyo encoder in place of the transformer;
 - noise and motion artifact injected into signed Dataset B samples before rectification;
-- mixed faults at 5, 10, 20 and 50 percent prevalence, with density thresholds set on held-out calibration participants, and the false-alarm rate on clean windows;
-- the window amplitude of signed and attenuated input and the fraction of active gestures classified as rest.
+- mixed faults at 5, 10, 20 and 50 percent prevalence, with density thresholds set on calibration participants excluded from probe and density fitting, the false-alarm rate on clean windows and the error rate among accepted windows;
+- the signed window mean and mean absolute value of signed and attenuated input, and the fraction of active gestures classified as rest.
 
 ## Data
 
@@ -53,29 +53,44 @@ Results go to `results/run/`, with tables as CSV in `results/run/tables/` and fi
 
 ## Code
 
-| File | Purpose | Paper |
+| File | Purpose | Manuscript |
 |---|---|---|
-| `src/prepare_data.py` | parse both datasets | Section III-A, Table II |
-| `src/core.py` | encoder, pretraining, density gate, sensor faults, metrics | Sections III-B to III-G |
-| `src/lib2.py` | conditioning mismatches, range check, time-domain features with LDA | Sections III-C, III-F |
-| `src/lib3.py` | calibrated linear probe and abstention statistics | Sections III-E, III-F |
-| `src/v3_a.py` | Dataset A, ten seeds: ladder, faults, mismatch family, error ranking, mixed faults, normalization factorial, timing | Tables III, IV; Figs. 2, 4; Section IV-I |
-| `src/v3_b.py` | within Dataset B, ten participant splits | Tables IV, V, VI; Fig. 3 |
-| `src/v3_splits.py` | ten participant splits of Dataset A, encoder depth | Fig. 3; Section IV-I |
-| `src/v3_nov.py` | held-out gestures excluded from pretraining | Table IV |
-| `src/v3_200.py` | 200 ms windows with an eight-token encoder | Section IV-I |
-| `src/v3_lda.py` | classical time-domain features with LDA | Table VI |
-| `src/v3_within.py` | within-participant control | Section IV-I |
+| `src/prepare_data.py` | parse both datasets | Section III-A, Table I |
+| `src/core.py` | encoder, pretraining, density gate, sensor faults, metrics | Section III |
+| `src/lib2.py` | conditioning mismatches, range check, time-domain features with LDA | Sections III-B, III-D |
+| `src/lib3.py` | calibrated linear probe and abstention statistics | Section III-D |
+| `src/v3_a.py` | Dataset A, ten seeds: ladder, faults, mismatch family, error ranking, original mixed-fault design, normalization, timing | Tables II, III; Figs. 2, 3; Sections IV-A to IV-D, IV-J, IV-K |
+| `src/v3_b.py` | within Dataset B, ten participant splits | Tables III, IV; Fig. 2; Section IV-C |
+| `src/v3_splits.py` | ten participant splits of Dataset A, encoder depth | Table VII; Figs. 2, 6; Section IV-L |
+| `src/v3_nov.py` | held-out gestures excluded from pretraining | Table III |
+| `src/v3_200.py` | 200 ms windows with an eight-token encoder | Section IV-K |
+| `src/v3_lda.py` | classical time-domain features with LDA | Table V |
+| `src/v3_within.py` | within-participant control | Section IV-N |
 | `src/v3_ci.py` | participant-clustered bootstrap intervals | Sections IV-A, IV-B |
-| `src/v3_agg.py` | aggregation and statistical tests; refuses incomplete run sets | Section IV-I |
-| `src/v3_tables.py`, `src/v3_figs.py` | CSV tables and figures | all |
-| `src/v4_ext.py` | CNN and TinyMyo encoders, faults before rectification, fault prevalence, held-out thresholds, amplitude | Sections III-C, III-E, IV-E to IV-H; Tables VI, VII |
-| `src/v4_agg.py` | aggregation of the extension into `ext_numbers.json` | Tables III, VI, VII |
-| `src/v4_figs.py` | Figs. 2, 5 and 6 of the revised manuscript | Figs. 2, 5, 6 |
+| `src/v3_agg.py` | aggregation and statistical tests; refuses incomplete run sets | Tables VIII, IX |
+| `src/v3_tables.py`, `src/v3_figs.py` | CSV tables and Figs. 2, 3 and 6 | see the map below |
+| `src/v4_ext.py` | CNN and TinyMyo encoders, faults before rectification, fault prevalence, calibration thresholds | Tables II, V, VI; Sections IV-E to IV-H |
+| `src/v4_agg.py` | aggregation of the extension into `ext_numbers.json` | Tables II, V, VI |
+| `src/v4_amp.py` | signed mean, mean absolute value and RMS of the same windows under each conditioning (`amp.json`) | Fig. 4(a); Section IV-E |
+| `src/v4_figs.py` | Figs. 1, 4 and 5 of the manuscript | Figs. 1, 4, 5 |
 
-The notebook writes the same scripts; its code cells are identical to `src/`. The table and figure numbers of `v3_tables.py` and `v3_figs.py` follow the earlier, longer manuscript; `v4_figs.py` overwrites Figs. 2, 5 and 6 with the revised versions, and the remaining CSV tables and figures hold the numbers quoted in the revised text.
+The notebook writes the same scripts; its code cells are identical to `src/`. File names of the CSV tables and figures follow an earlier, longer manuscript. They map to the manuscript as follows.
 
-TinyMyo weights are downloaded from the Hugging Face Hub (`braindecode/tinymyo-pretrained`, CC BY-ND 4.0) through `braindecode` and are used frozen; they are not redistributed here.
+| Manuscript | Source |
+|---|---|
+| Table I | `tables/table02_counts.csv` |
+| Table II | `tables/table03_ladder.csv`; refused gap at the calibration threshold in `ext_numbers.json` |
+| Table III | `tables/table04_detection.csv`, `tables/table06_mismatch_family.csv`; energy AUROC of each mismatch in `N.pkl` |
+| Table IV | `tables/table05_within_B.csv` |
+| Table V | `ext_numbers.json`, `tables/table07_classical_lda.csv` |
+| Table VI | `ext_numbers.json` (cascade); original mixed-fault design in `tables/table08_layered_checks.csv` |
+| Table VII | `tables/table09_depth.csv` |
+| Table VIII | `tables/table10_per_class.csv`, `tables/table11_per_participant.csv` |
+| Table IX | `numbers.json` (`tests`) |
+| Figs. 1, 4, 5 | `figures/fig2.png`, `fig5.png`, `fig6.png`, written by `v4_figs.py` over the earlier files of the same name (reference copies in `results/reference/ext/figures/`) |
+| Figs. 2, 3, 6 | `figures/fig3.png`, `fig4.png`, `fig10.png`, written by `v3_figs.py` |
+
+TinyMyo weights are downloaded from the Hugging Face Hub (`braindecode/tinymyo-pretrained`, CC BY-ND 4.0, revision `b655ba12aba6` pinned in `v4_ext.py`) through `braindecode` and are used frozen; they are not redistributed here.
 
 ## Reference results
 
@@ -83,7 +98,7 @@ TinyMyo weights are downloaded from the Hugging Face Hub (`braindecode/tinymyo-p
 
 ## Version history
 
-- **V13** (current). Adds the extension experiments (`v4_*.py`): two further encoders, faults before rectification, mixed faults at several prevalences with held-out density thresholds, and the amplitude analysis. Reference results of the extension are in `results/reference/ext/`. The V12 experiments and results are unchanged.
+- **V13** (current). Adds the extension experiments (`v4_*.py`): two further encoders, faults before rectification, mixed faults at several prevalences with density thresholds set on calibration participants, and the amplitude analysis. Reference results of the extension are in `results/reference/ext/`. The V12 experiments and results are unchanged. Revision of December 2026: `v4_amp.py` computes the signed mean and mean absolute value of identical windows for Fig. 4(a); all figures use text of at least 8 pt at column width; feature extraction and CNN training move tensors to the model device, so `USE_GPU=1` works; the TinyMyo revision is pinned. Numerical results are unchanged.
 - **V12**. The Dataset B parser keeps the final full window of each recording, giving 1091 windows instead of 1082; all results were regenerated. AURC handles tied scores neutrally. Both bootstrap routines use 2000 resamples, with an add-one correction for bootstrap tail probabilities. Mixed-convention training runs ceil(25/2) = 13 epochs on doubled data, and optimizer-update counts are recorded because they are not exactly matched. Dataset commits are pinned and checked.
 - **V11**. First public release. Superseded; its Dataset B parser dropped the last full window of each recording.
 

@@ -52,26 +52,27 @@ def train_cnn(X, y, k, seed, epochs=EPOCHS, bs=BATCH):
         for i in range(0, n, bs):
             b = perm[i:i + bs]
             if len(b) < 2: continue
-            loss = Fn.cross_entropy(m(Xt[b]), Yt[b]); opt.zero_grad(); loss.backward(); opt.step()
+            loss = Fn.cross_entropy(m(Xt[b].to(DEV)), Yt[b].to(DEV)); opt.zero_grad(); loss.backward(); opt.step()
         sch.step()
     return m.eval()
 
 _TM = None
+TINYMYO_REV = "b655ba12aba69af8f4c4f1b7452d3a18ddb3929b"  # pinned Hugging Face revision
 def tinymyo():
     global _TM
     if _TM is None:
         from braindecode.models import TinyMyo
-        _TM = TinyMyo.from_pretrained("braindecode/tinymyo-pretrained", n_chans=8, n_outputs=2, n_times=1000).eval()
+        _TM = TinyMyo.from_pretrained("braindecode/tinymyo-pretrained", revision=TINYMYO_REV, n_chans=8, n_outputs=2, n_times=1000).eval()
     return _TM
 
 @torch.no_grad()
 def feats(kind, model, X, bs=128):
-    out = []
+    out = []; dev = next(model.parameters()).device
     for i in range(0, len(X), bs):
-        xb = torch.from_numpy(np.ascontiguousarray(X[i:i + bs]))
-        if kind == "transformer": out.append(model(xb)[0].mean(1).numpy())
-        elif kind == "cnn": out.append(model.feat(xb).numpy())
-        else: out.append(model(xb.transpose(1, 2), return_features=True)["features"].mean(2).flatten(1).numpy())
+        xb = torch.from_numpy(np.ascontiguousarray(X[i:i + bs])).to(dev)
+        if kind == "transformer": out.append(model(xb)[0].mean(1).cpu().numpy())
+        elif kind == "cnn": out.append(model.feat(xb).cpu().numpy())
+        else: out.append(model(xb.transpose(1, 2), return_features=True)["features"].mean(2).flatten(1).cpu().numpy())
     return np.concatenate(out).astype(np.float32)
 
 _CACHE = {}

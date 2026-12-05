@@ -77,5 +77,6 @@ python v3_figs.py
 TASK=A SEEDS=$SEEDS_A python v4_ext.py
 TASK=B SEEDS=$SEEDS_B python v4_ext.py
 python v4_agg.py
+python v4_amp.py
 python v4_figs.py
 echo "Done. Tables in $EMG_RES/tables, figures in $EMG_RES/figures."
