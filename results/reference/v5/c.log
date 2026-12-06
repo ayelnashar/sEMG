@@ -1,0 +1,90 @@
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C transformer 0] 82s matched 0.732 | signed bal 0.146 conf 0.942 msp 0.223 dens 0.572 rest 0.993 | x0.1 bal 0.143 msp 0.096 dens 0.114
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C transformer 1] 106s matched 0.688 | signed bal 0.143 conf 0.994 msp 0.097 dens 0.559 rest 1.000 | x0.1 bal 0.143 msp 0.260 dens 0.081
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C transformer 2] 121s matched 0.779 | signed bal 0.143 conf 0.959 msp 0.226 dens 0.681 rest 1.000 | x0.1 bal 0.143 msp 0.207 dens 0.106
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C transformer 3] 102s matched 0.756 | signed bal 0.143 conf 0.911 msp 0.042 dens 0.643 rest 1.000 | x0.1 bal 0.144 msp 0.237 dens 0.122
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C transformer 4] 104s matched 0.682 | signed bal 0.143 conf 0.876 msp 0.066 dens 0.502 rest 1.000 | x0.1 bal 0.143 msp 0.051 dens 0.137
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C transformer 5] 93s matched 0.702 | signed bal 0.143 conf 0.917 msp 0.148 dens 0.656 rest 0.994 | x0.1 bal 0.143 msp 0.138 dens 0.092
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C transformer 6] 104s matched 0.713 | signed bal 0.143 conf 0.894 msp 0.140 dens 0.502 rest 1.000 | x0.1 bal 0.143 msp 0.179 dens 0.091
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C transformer 7] 103s matched 0.752 | signed bal 0.143 conf 0.997 msp 0.009 dens 0.633 rest 1.000 | x0.1 bal 0.143 msp 0.022 dens 0.105
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C transformer 8] 96s matched 0.769 | signed bal 0.146 conf 0.769 msp 0.495 dens 0.569 rest 0.982 | x0.1 bal 0.143 msp 0.321 dens 0.093
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C transformer 9] 103s matched 0.762 | signed bal 0.143 conf 0.965 msp 0.142 dens 0.550 rest 1.000 | x0.1 bal 0.143 msp 0.198 dens 0.080
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C cnn 0] 41s matched 0.792 | signed bal 0.143 conf 0.923 msp 0.347 dens 1.000 rest 0.991 | x0.1 bal 0.143 msp 0.149 dens 0.848
+[C cnn 1] 45s matched 0.776 | signed bal 0.237 conf 0.914 msp 0.376 dens 1.000 rest 0.411 | x0.1 bal 0.151 msp 0.340 dens 0.750
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C cnn 2] 47s matched 0.839 | signed bal 0.143 conf 0.998 msp 0.001 dens 1.000 rest 1.000 | x0.1 bal 0.147 msp 0.347 dens 0.789
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C cnn 3] 41s matched 0.801 | signed bal 0.149 conf 0.801 msp 0.253 dens 0.999 rest 0.847 | x0.1 bal 0.149 msp 0.254 dens 0.813
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C cnn 4] 39s matched 0.738 | signed bal 0.143 conf 0.992 msp 0.000 dens 1.000 rest 1.000 | x0.1 bal 0.146 msp 0.080 dens 0.677
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C cnn 5] 38s matched 0.792 | signed bal 0.169 conf 0.807 msp 0.533 dens 1.000 rest 0.945 | x0.1 bal 0.147 msp 0.213 dens 0.704
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C cnn 6] 46s matched 0.759 | signed bal 0.143 conf 0.998 msp 0.000 dens 1.000 rest 1.000 | x0.1 bal 0.145 msp 0.072 dens 0.760
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C cnn 7] 47s matched 0.809 | signed bal 0.154 conf 0.900 msp 0.265 dens 1.000 rest 0.927 | x0.1 bal 0.143 msp 0.141 dens 0.841
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C cnn 8] 39s matched 0.758 | signed bal 0.234 conf 0.698 msp 0.709 dens 0.992 rest 0.437 | x0.1 bal 0.164 msp 0.468 dens 0.815
+[C cnn 9] 43s matched 0.813 | signed bal 0.143 conf 0.896 msp 0.384 dens 1.000 rest 0.998 | x0.1 bal 0.163 msp 0.379 dens 0.786
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00, 654.24it/s]
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C tinymyo 0] 238s matched 0.757 | signed bal 0.170 conf 0.823 msp 0.413 dens 1.000 rest 0.897 | x0.1 bal 0.143 msp 0.014 dens 0.569
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C tinymyo 1] 237s matched 0.726 | signed bal 0.159 conf 0.918 msp 0.312 dens 1.000 rest 0.945 | x0.1 bal 0.143 msp 0.065 dens 0.499
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C tinymyo 2] 226s matched 0.809 | signed bal 0.235 conf 0.786 msp 0.565 dens 1.000 rest 0.608 | x0.1 bal 0.143 msp 0.030 dens 0.511
+[C tinymyo 3] 231s matched 0.766 | signed bal 0.164 conf 0.756 msp 0.409 dens 1.000 rest 0.930 | x0.1 bal 0.144 msp 0.068 dens 0.647
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C tinymyo 4] 235s matched 0.721 | signed bal 0.146 conf 0.963 msp 0.182 dens 1.000 rest 0.951 | x0.1 bal 0.143 msp 0.005 dens 0.460
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C tinymyo 5] 239s matched 0.769 | signed bal 0.151 conf 0.916 msp 0.225 dens 1.000 rest 0.978 | x0.1 bal 0.144 msp 0.008 dens 0.408
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C tinymyo 6] 227s matched 0.782 | signed bal 0.175 conf 0.765 msp 0.371 dens 1.000 rest 0.905 | x0.1 bal 0.143 msp 0.021 dens 0.444
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C tinymyo 7] 232s matched 0.816 | signed bal 0.161 conf 0.942 msp 0.305 dens 1.000 rest 0.923 | x0.1 bal 0.143 msp 0.006 dens 0.450
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C tinymyo 8] 231s matched 0.781 | signed bal 0.206 conf 0.833 msp 0.363 dens 1.000 rest 0.761 | x0.1 bal 0.143 msp 0.043 dens 0.401
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:614: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[C tinymyo 9] 222s matched 0.806 | signed bal 0.196 conf 0.866 msp 0.381 dens 1.000 rest 0.776 | x0.1 bal 0.143 msp 0.044 dens 0.434
+C DONE

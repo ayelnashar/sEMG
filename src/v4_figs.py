@@ -21,9 +21,9 @@ ENC = [("transformer", "masked-reconstruction transformer", CB), ("cnn", "superv
 # ---- Fig. 2: ladder, refusal at the held-out threshold ------------------------------
 L = N["ladder3"]; LE = E["A"]["transformer"]["ladder3"]
 conds = ["source_test", "cross-participant", "cross-dataset", "mismatch"]
-lbl = ["source\ntest", "cross-\nparticipant", "cross-\ndataset", "conditioning\nmismatch"]
+lbl = ["source\ntest", "cross-\nparticipant", "cross-\ndataset", "sign\nmismatch"]
 x = np.arange(4)
-fig, ax = plt.subplots(3, 1, figsize=(W, 4.3), sharex=True)
+fig, ax = plt.subplots(3, 1, figsize=(W, 3.5), sharex=True)
 ax[0].errorbar(x, [L[c]["acc"][0] for c in conds], [L[c]["acc"][1] for c in conds], marker="o", ms=3.5, ls="--", color=CN, capsize=2, label="pooled accuracy")
 ax[0].errorbar(x, [L[c]["bal"][0] for c in conds], [L[c]["bal"][1] for c in conds], marker="s", ms=3.5, color=CD, capsize=2, label="balanced accuracy")
 ax[0].axhline(1/3, color="k", ls=":", lw=0.7); ax[0].set_ylabel("accuracy"); ax[0].set_title("(a) pooled and balanced accuracy")
@@ -43,7 +43,7 @@ AJ = json.load(open(os.path.join(RES, "amp.json")))
 rows = [("A rest", AJ["A, unit gain"]["rest"]), ("A active", AJ["A, unit gain"]["active"]),
         ("A active ×0.1", AJ["A, gain 0.1"]["active"]), ("B rest, rectified", AJ["B, rectified"]["rest"]),
         ("B active, rectified", AJ["B, rectified"]["active"]), ("B active, signed", AJ["B, signed"]["active"])]
-fig, ax = plt.subplots(2, 1, figsize=(W, 4.15), gridspec_kw=dict(height_ratios=[1.1, 1]))
+fig, ax = plt.subplots(2, 1, figsize=(W, 3.6), gridspec_kw=dict(height_ratios=[1.1, 1]))
 y = np.arange(len(rows))[::-1]; dy = 0.19
 for yi, (nm, r) in zip(y, rows):
     for k, off, col, mk in (("mean", dy, CD, "o"), ("mav", -dy, CB, "s")):
@@ -53,7 +53,7 @@ ax[0].plot([], [], "o-", color=CD, ms=4, lw=2, label="signed mean"); ax[0].plot(
 ax[0].axvline(AJ["A, unit gain"]["rest"]["mav"]["mean"], color=CN, ls=":", lw=0.8)
 ax[0].set_yticks(y); ax[0].set_yticklabels([r[0] for r in rows])
 ax[0].set_xlabel("source units (mean, interquartile range)"); ax[0].set_title("(a) window level and amplitude")
-ax[0].legend(frameon=False, loc="upper center", bbox_to_anchor=(0.35, -0.24), ncol=2, columnspacing=0.8, handlelength=1.5); ax[0].grid(alpha=0.25, axis="x")
+ax[0].legend(frameon=False, loc="upper center", bbox_to_anchor=(0.35, -0.36), ncol=2, columnspacing=0.8, handlelength=1.5); ax[0].grid(alpha=0.25, axis="x")
 g = sorted(float(k) for k in E["A"]["transformer"]["gain"])
 for key, lab, col in ENC:
     G = E["A"][key]["gain"]
