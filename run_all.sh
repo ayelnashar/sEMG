@@ -24,6 +24,7 @@ fi
 # 1. data, pinned to the commits cited in the paper
 A_COMMIT=ff82130a8ed2f6838235dfc9f675a157e517e67a
 B_COMMIT=3d98c7090b4168c2dd40bf8814217f9dcc4a7f55
+C_COMMIT=4de3efef85356fbf565d96a150f386d99165cfee
 A_ZIP_SHA256=28f9c8d8742397d77d9b085be8cc773e2596fc379349a2ed5c2c46a5d79d9c64
 fetch() {  # url dest commit
   [ -d "$2/.git" ] || git clone -q --no-checkout "$1" "$2"
@@ -33,6 +34,7 @@ fetch() {  # url dest commit
 }
 fetch https://github.com/Hunter-qing/Forearm-sEMG-Gesture-Dataset.git "$RAW/A" "$A_COMMIT"
 fetch https://github.com/aljazfrancic/myo-readings-dataset.git "$RAW/B" "$B_COMMIT"
+fetch https://github.com/UlysseCoteAllard/MyoArmbandDataset.git "$RAW/C" "$C_COMMIT"
 python - "$RAW/A/dataset.zip" "$A_ZIP_SHA256" <<'PY'
 import hashlib, sys
 h = hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest()
@@ -55,7 +57,8 @@ if [ ! -f "$EMG_DATA/d1.npz" ] || [ ! -f "$EMG_DATA/d2.npz" ] || ! check_data; t
   python "$SRC/prepare_data.py" "$A_PARENT" "$RAW/B"
   check_data || { echo "parsed data do not have the expected window counts" >&2; exit 1; }
 fi
-echo "Data: 3000 Dataset A windows, 1091 Dataset B windows."
+[ -f "$EMG_DATA/d3.npz" ] || python "$SRC/prepare_c.py" "$RAW/C"
+echo "Data: 3000 Dataset A windows, 1091 Dataset B windows, 2098 Dataset C windows."
 
 # 2. experiments (each skips runs whose result file already exists; use a new EMG_RES after changing code or settings)
 cd "$SRC"
@@ -79,4 +82,9 @@ TASK=B SEEDS=$SEEDS_B python v4_ext.py
 python v4_agg.py
 python v4_amp.py
 python v4_figs.py
+
+# 5. Dataset C control (published signed recordings) and layered checks at 200 ms
+SEEDS=$SEEDS_B python v5_c.py
+SEEDS=$SEEDS_A python v5_200.py
+python v5_agg.py
 echo "Done. Tables in $EMG_RES/tables, figures in $EMG_RES/figures."

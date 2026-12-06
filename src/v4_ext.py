@@ -58,12 +58,12 @@ def train_cnn(X, y, k, seed, epochs=EPOCHS, bs=BATCH):
 
 _TM = None
 TINYMYO_REV = "b655ba12aba69af8f4c4f1b7452d3a18ddb3929b"  # pinned Hugging Face revision
-def tinymyo():
+def tinymyo(n_times=1000):
     global _TM
-    if _TM is None:
+    if _TM is None or _TM[0] != n_times:
         from braindecode.models import TinyMyo
-        _TM = TinyMyo.from_pretrained("braindecode/tinymyo-pretrained", revision=TINYMYO_REV, n_chans=8, n_outputs=2, n_times=1000).eval()
-    return _TM
+        _TM = (n_times, TinyMyo.from_pretrained("braindecode/tinymyo-pretrained", revision=TINYMYO_REV, n_chans=8, n_outputs=2, n_times=n_times).eval())
+    return _TM[1]
 
 @torch.no_grad()
 def feats(kind, model, X, bs=128):
@@ -258,8 +258,9 @@ def run_B(kind, seed):
           f"range {nb['auroc']['range check']:.3f} dens {nb['auroc']['density']:.3f}", flush=True)
 
 
-SEEDS = [int(s) for s in os.environ.get("SEEDS", "42,43,44,45,46,47,48,49,50,51" if TASK == "A" else "0,1,2,3,4,5,6,7,8,9").split(",")]
-for kind in ENCS:
-    for s in SEEDS:
-        (run_A if TASK == "A" else run_B)(kind, s)
-print(f"{TASK} DONE", flush=True)
+if __name__ == "__main__":
+    SEEDS = [int(s) for s in os.environ.get("SEEDS", "42,43,44,45,46,47,48,49,50,51" if TASK == "A" else "0,1,2,3,4,5,6,7,8,9").split(",")]
+    for kind in ENCS:
+        for s in SEEDS:
+            (run_A if TASK == "A" else run_B)(kind, s)
+    print(f"{TASK} DONE", flush=True)
