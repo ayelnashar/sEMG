@@ -39,7 +39,7 @@ groups = [("A to B, 10 seeds", None), ("A to B, 10 splits", N["splits"]["mismatc
           ("within B, signed\nto rectified", B["signed"]["rectified"]["auroc_raw"])]
 seedv = N["mismatch_seed_raw"]
 groups[0] = (groups[0][0], seedv)
-fig, ax = plt.subplots(figsize=(W, 2.6)); rng = np.random.RandomState(0)
+fig, ax = plt.subplots(figsize=(W, 2.1)); rng = np.random.RandomState(0)
 for i, (nm, d) in enumerate(groups):
     y = len(groups) - 1 - i
     for k, col, off, mk in [("confidence", CC, 0.14, "o"), ("density", CD, -0.14, "s")]:
@@ -59,7 +59,7 @@ fam = ["gain x0.1", "gain x0.25", "gain x0.5", "gain x2", "gain x4", "gain x10",
 nice = ["gain ×0.1", "gain ×0.25", "gain ×0.5", "gain ×2", "gain ×4", "gain ×10", "envelope 50 ms", "envelope 150 ms",
         "per-window std.", "2× resampled"]
 y = np.arange(len(fam))[::-1]
-fig, ax = plt.subplots(2, 1, figsize=(W, 4.4), gridspec_kw=dict(height_ratios=[1, 1.3]))
+fig, ax = plt.subplots(2, 1, figsize=(W, 3.9), gridspec_kw=dict(height_ratios=[1, 1.3]))
 ax[0].barh(y, [S[c]["bal"][0] for c in fam], 0.6, xerr=[S[c]["bal"][1] for c in fam], color="#8fa9c9", edgecolor="#333", lw=0.4, capsize=1.5)
 ax[0].axvline(S and N["six"]["source_test"]["bal"][0], color=CB, ls="-", lw=0.8)
 ax[0].axvline(1/6, color="k", ls=":", lw=0.7)
@@ -70,7 +70,7 @@ for k, col, off, nm in [("confidence", CC, h, "max softmax"), ("density", CD, 0,
     ax[1].barh(y + off, [S[c]["auroc"][k][0] for c in fam], h, color=col, edgecolor="#333", lw=0.3, label=nm)
 ax[1].axvline(0.5, color="k", ls="--", lw=0.7); ax[1].set_xlim(0, 1)
 ax[1].set_yticks(y); ax[1].set_yticklabels(nice, fontsize=8); ax[1].set_xlabel("detection AUROC")
-ax[1].set_title("(b) detection of each mismatch"); ax[1].legend(loc="upper center", bbox_to_anchor=(0.3, -0.2), ncol=3, frameon=False, fontsize=8, columnspacing=0.8, handlelength=1.2)
+ax[1].set_title("(b) detection of each mismatch"); ax[1].legend(loc="upper center", bbox_to_anchor=(0.3, -0.25), ncol=3, frameon=False, fontsize=8, columnspacing=0.8, handlelength=1.2)
 for a in ax: a.grid(alpha=0.25, axis="x")
 fig.tight_layout(h_pad=0.8); fig.savefig(f"{OUT}/fig4.png"); plt.close(fig)
 

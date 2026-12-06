@@ -1,0 +1,17 @@
+[200ms 42] 521s mismatch bal 0.336 conf 0.9786 AUROC conf 0.173 dens 0.715 | six-class tgt 0.617 | p=0.1 harm 0.0460->0.0157 clean acc 0.865
+[200ms 43] 466s mismatch bal 0.354 conf 0.9514 AUROC conf 0.277 dens 0.721 | six-class tgt 0.617 | p=0.1 harm 0.0460->0.0160 clean acc 0.865
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[200ms 44] 469s mismatch bal 0.348 conf 0.9582 AUROC conf 0.222 dens 0.710 | six-class tgt 0.618 | p=0.1 harm 0.0455->0.0162 clean acc 0.867
+[200ms 45] 457s mismatch bal 0.377 conf 0.9564 AUROC conf 0.273 dens 0.710 | six-class tgt 0.613 | p=0.1 harm 0.0461->0.0156 clean acc 0.858
+[200ms 46] 453s mismatch bal 0.336 conf 0.9793 AUROC conf 0.174 dens 0.725 | six-class tgt 0.617 | p=0.1 harm 0.0466->0.0158 clean acc 0.860
+[200ms 47] 457s mismatch bal 0.348 conf 0.9612 AUROC conf 0.247 dens 0.716 | six-class tgt 0.616 | p=0.1 harm 0.0463->0.0170 clean acc 0.866
+[200ms 48] 471s mismatch bal 0.338 conf 0.9709 AUROC conf 0.211 dens 0.701 | six-class tgt 0.619 | p=0.1 harm 0.0473->0.0144 clean acc 0.872
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[200ms 49] 455s mismatch bal 0.339 conf 0.9715 AUROC conf 0.186 dens 0.715 | six-class tgt 0.613 | p=0.1 harm 0.0460->0.0140 clean acc 0.855
+/usr/local/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+[200ms 50] 480s mismatch bal 0.339 conf 0.9711 AUROC conf 0.191 dens 0.709 | six-class tgt 0.617 | p=0.1 harm 0.0465->0.0156 clean acc 0.868
+[200ms 51] 484s mismatch bal 0.335 conf 0.9812 AUROC conf 0.162 dens 0.723 | six-class tgt 0.619 | p=0.1 harm 0.0501->0.0152 clean acc 0.865
+W DONE
