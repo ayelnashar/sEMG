@@ -1,4 +1,4 @@
-"""Extension experiments requested in co-author review (V17 -> V18).
+"""Extension experiments: three encoders, held-out thresholds, mixed faults and the amplitude analysis.
 
 TASK=A : Dataset A main split, ten seeds, three encoders (masked-reconstruction transformer from v3_a,
          supervised 1-D CNN, frozen pretrained TinyMyo). Ladder, attenuation, faults, held-out thresholds,
